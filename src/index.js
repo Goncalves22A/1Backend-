@@ -17,9 +17,9 @@ app.get("/",  (request, response) => {
 })
 
 app.post("/cadastrar", (request, response) => {
-    const {name, email, age, nickname, password} = request.body;
+    const {name, email, age, nickname, password} = request.body.user
   
-     const insertCommand = `INSERT INTO melissagoncalves_02ta(name, email, age, nickname, password)
+     const insertCommand = `INSERT INTO melissagoncalves02ta(name, email, age, nickname, password)
         VALUES(?, ?, ? , ?, ?)
 
         `
