@@ -1,7 +1,7 @@
 import express from "express"
 import cors from "cors"
 import mysql from "mysql2"
-import { persons } from "./persons.js"
+
 
 const { DB_NAME, DB_USER, DB_PASSWORD, DB_HOST} = process.env
 
@@ -13,13 +13,25 @@ app.use(cors())
 app.use(express.json())
 
 app.get("/",  (request, response) => {
-      response.json(persons)
+    const selectCommand = `
+      SELECT name, email, age, nickname
+      FROM melissagoncalves_02ta
+    `
+    
+    database.query(selectCommand, (error, users) => {
+        if (error){
+            console.log(error)
+            return
+        }
+
+        response.json(users)
+    })
 })
 
 app.post("/cadastrar", (request, response) => {
     const {name, email, age, nickname, password} = request.body.user
   
-     const insertCommand = `INSERT INTO melissagoncalves02ta(name, email, age, nickname, password)
+     const insertCommand = `INSERT INTO melissagoncalves_02ta(name, email, age, nickname, password)
         VALUES(?, ?, ? , ?, ?)
 
         `
